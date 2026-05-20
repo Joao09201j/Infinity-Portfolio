@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Infinity Dev | Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.0/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+    <div id="tsparticles"></div>
+
+    <header>
+        <div class="logo">INFINITY <span class="neon-text">DEV</span></div>
+        <nav>
+            <a href="#hero">Início</a>
+            <a href="#projetos">Projetos</a>
+            <a href="https://discord.gg/4U5uWFNAG" target="_blank">Contato</a>
+        </nav>
+    </header>
+
+    <main id="hero">
+        <h1>Desenvolvendo o <span class="gradient-text">Infinito</span>.</h1>
+        <p>Transformando ideias em código real.</p>
+        <div class="hero-btns">
+            <a href="#projetos" class="btn-primary">Ver Projetos</a>
+            <a href="https://discord.gg/4U5uWFNAG" target="_blank" class="btn-secondary">Contato</a>
+        </div>
+
+        <section id="sobre">
+            <div class="sobre-content">
+                <div class="texto">
+                    <h3>Sobre a Infinity Dev</h3>
+                    <p>Transformamos ideias em códigos reais, rápidos e profissionais! Aqui na nossa loja desenvolvemos sites, design bonito e desempenho. Criamos landing pages, lojas online, portfólios, sistemas e muito mais, tudo personalizado do jeito que você imaginar.</p>
+                </div>
+                <img src="img/infinifty.PNG" alt="Logo Infinity Dev">
+            </div>
+        </section>
+    </main>
+
+    <section id="projetos">
+        <h2>Meus Projetos</h2>
+        <div class="grid-projetos">
+            <div class="card" onclick="abrirModal('Site E-commerce', 'R$ 100,00', ['Sistema De Carrinho', 'Design Responsivo', 'Tabela De produtos', 'Sistema Pix'], false, 'Criação de lojas virtuais completas para o seu negócio.')">
+                <img src="img/capa1.png" class="capa-projeto" alt="Capa">
+                <h3>Site E-commerce</h3>
+            </div>
+
+            <div class="card" onclick="abrirModalSimples('Inventário MTA', 'R$ 50,00', ['Interface Drag & Drop', 'Otimização High-End', 'Sistema de Peso', 'Proteção Anti-Dupe'], 'img/capa2.png', false, 'Inventário moderno para MTA: rápido, seguro e altamente personalizável. Projetado para oferecer a melhor experiência de gerenciamento de itens, com foco em estabilidade e interface elegante.')">
+                <img src="img/capa2.png" class="capa-projeto" alt="Capa">
+                <h3>Inventário MTA</h3>
+            </div>
+
+            <div class="card" onclick="abrirModalSimples('infinity Money', 'DESENVOLVIMENTO', ['App Fake', 'Simulação de interface', 'UX/UI Design', 'Editar Dinheiro'], 'img/capa3.png', true, 'Simulação da interface do aplicativo Nubank para estudos de design.')">
+                <img src="img/capa3.png" class="capa-projeto" alt="Capa">
+                <h3>infinity Money</h3>
+                <p class="status-dev">EM DESENVOLVIMENTO</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="modalOverlay" class="modal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <div class="modal-left"><div class="slideshow-modal" id="modalSlideshow"></div></div>
+            <div class="modal-right">
+                <h2 id="modalTitle"></h2>
+                <p class="price" id="modalPrice"></p>
+                <p id="modalDescription" style="color: #cbd5e1; margin-bottom: 20px; line-height: 1.5; font-size: 0.95rem;"></p>
+                <h3>Especificações:</h3>
+                <ul id="modalSpecs"></ul>
+                <div id="modalFooter"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuração das partículas com alta densidade de linhas
+        tsParticles.load("tsparticles", {
+            particles: { 
+                number: { value: 120 }, 
+                color: { value: "#0ea5e9" }, 
+                links: { 
+                    enable: true, 
+                    color: "#0ea5e9", 
+                    distance: 180, 
+                    opacity: 0.4
+                }, 
+                move: { enable: true, speed: 1.5 },
+                size: { value: 3 }
+            },
+            interactivity: { 
+                events: { onHover: { enable: true, mode: "grab" } } 
+            }
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', fecharModal);
+
+        function setupBaseModal(titulo, preco, specs, isDev = false, descricao = "") {
+            document.getElementById('modalTitle').innerText = titulo;
+            document.getElementById('modalPrice').innerText = preco;
+            document.getElementById('modalDescription').innerText = descricao;
+            
+            const specsList = document.getElementById('modalSpecs');
+            specsList.innerHTML = '';
+            specs.forEach(s => { specsList.innerHTML += `<li>${s}</li>`; });
+
+            const footer = document.getElementById('modalFooter');
+            if(isDev) {
+                footer.innerHTML = `<p class="status-dev-modal">EM DESENVOLVIMENTO</p>`;
+            } else {
+                footer.innerHTML = `<p class="frase-personalizada">✨ Faço especialmente para o seu gosto!</p>`;
+            }
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        function abrirModal(titulo, preco, specs, isDev, descricao) {
+            setupBaseModal(titulo, preco, specs, isDev, descricao);
+            const slideshow = document.getElementById('modalSlideshow');
+            slideshow.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const img = document.createElement('img');
+                img.src = `img/image${i}.png`;
+                if (i === 1) img.classList.add('active');
+                slideshow.appendChild(img);
+            }
+            window.intervaloModal = setInterval(() => {
+                const imgs = slideshow.querySelectorAll('img');
+                if(imgs.length > 1) {
+                    let active = slideshow.querySelector('img.active');
+                    let next = active.nextElementSibling || imgs[0];
+                    active.classList.remove('active');
+                    next.classList.add('active');
+                }
+            }, 3000);
+        }
+
+        function abrirModalSimples(titulo, preco, specs, imgCapa, isDev, descricao) {
+            setupBaseModal(titulo, preco, specs, isDev, descricao);
+            document.getElementById('modalSlideshow').innerHTML = `<img src="${imgCapa}" class="active" style="object-fit: contain;">`;
+        }
+
+        function fecharModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            clearInterval(window.intervaloModal);
+        }
+    </script>
+</body>
+</html>
